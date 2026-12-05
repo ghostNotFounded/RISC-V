@@ -1,5 +1,7 @@
 # RV32IM Pipelined Processor — ASIC Implementation
 
+[![compliance](https://github.com/ghostNotFounded/RISC-V/actions/workflows/compliance.yml/badge.svg)](https://github.com/ghostNotFounded/RISC-V/actions/workflows/compliance.yml) ![license](https://img.shields.io/badge/license-MIT-blue) ![node](https://img.shields.io/badge/PDK-sky130A-green) ![tests](https://img.shields.io/badge/RISC--V%20compliance-46%2F46-brightgreen)
+
 A high-performance, tapeout-ready 5-stage pipelined **RISC-V (RV32IM)** processor microarchitecture implemented in SystemVerilog, timing-closed and physically signed off on the **SkyWater 130nm (`sky130A`)** process node using OpenLane and OpenROAD.
 
 ---

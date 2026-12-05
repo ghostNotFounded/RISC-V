@@ -1,0 +1,18 @@
+name: compliance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  riscv-compliance:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Verilator
+        run: sudo apt-get update && sudo apt-get install -y verilator
+      - name: Run RV32UI/UM compliance suite
+        run: |
+          ./scripts/run.sh top_multi_cycle | tee run.log
+          grep -q "46 passed, 0 failed" run.log
