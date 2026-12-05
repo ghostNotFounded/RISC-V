@@ -60,7 +60,8 @@ module mult_unit (
         end
     end
 
-    wire signed [65:0] full_prod = (core_prod <<< 16) + {{16{p0_reg[49]}}, p0_reg};
+    wire signed [65:0] core_ext  = {{16{core_prod[49]}}, core_prod};
+    wire signed [65:0] full_prod = (core_ext <<< 16) + {{16{p0_reg[49]}}, p0_reg};
 
     assign stall  = en && (state != DONE);
     assign result = (en && (state == DONE)) ? ((saved_op == 2'b00) ? full_prod[31:0] : full_prod[63:32]) : 32'b0;
