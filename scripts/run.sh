@@ -11,7 +11,7 @@ mkdir -p "$PROJECT_DIR/sim"
 
 # 1. Compile — list ALL your .sv source files here
 echo "==> Compiling..."
-verilator --binary --timing \
+verilator --binary --timing -Wno-fatal \
     -sv \
     --top-module tb_$1 \
     "$TB_FILE" \
